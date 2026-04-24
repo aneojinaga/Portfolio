@@ -3,24 +3,25 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Portfolio — Ane Ojinaga Ayerra</title>
+<title>Portfolio — Competencias Emprendedoras e Innovación</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;700&display=swap" rel="stylesheet">
 <style>
   :root {
-    --ink: #1a1a1a;
-    --ink-soft: #4a4a4a;
-    --ink-muted: #7a7a7a;
-    --paper: #fcfaf7;
-    --paper-warm: #f2ede4;
-    --paper-card: #ffffff;
-    --accent: #1e3d2b; /* Verde bosque profundo */
-    --accent-light: #e9f0eb;
-    --accent-mid: #4a7c59;
-    --amber: #b07d4a;
-    --rule: #e0d8cf;
-    --radius: 8px;
+    --ink: #1a1714;
+    --ink-soft: #4a4642;
+    --ink-muted: #8a8480;
+    --paper: #f8f5f0;
+    --paper-warm: #f0ebe3;
+    --paper-card: #fdfaf6;
+    --accent: #2d5a3d;
+    --accent-light: #e8f2eb;
+    --accent-mid: #5a8f6a;
+    --amber: #c17f3e;
+    --amber-light: #faf0e2;
+    --rule: #d8d0c4;
+    --radius: 3px;
   }
 
   * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -30,300 +31,339 @@
     font-family: 'DM Sans', sans-serif;
     background: var(--paper);
     color: var(--ink);
+    font-size: 16px;
     line-height: 1.7;
   }
 
-  /* ---- NUEVO HEADER PROFESIONAL ---- */
+  /* ---- HEADER (Cambiado a Verde Profesional sin cuadrados) ---- */
   header {
-    background: linear-gradient(135deg, #1e3d2b 0%, #0f1f16 100%);
+    background: linear-gradient(135deg, #1e3d2b 0%, #13291d 100%);
     color: var(--paper);
-    padding: 6rem 2rem;
+    padding: 6rem 2rem 5rem;
     text-align: center;
     position: relative;
-  }
-
-  /* Decoración sutil en lugar de cuadrados */
-  header::after {
-    content: "";
-    position: absolute;
-    bottom: 0; left: 0; right: 0;
-    height: 100px;
-    background: linear-gradient(to top, var(--paper), transparent);
+    overflow: hidden;
   }
 
   .header-eyebrow {
-    font-size: 12px;
-    letter-spacing: 0.3em;
+    font-size: 11px;
+    letter-spacing: 0.18em;
     text-transform: uppercase;
     color: #a8c69f;
-    margin-bottom: 1.5rem;
-    font-weight: 500;
+    margin-bottom: 1.25rem;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
   }
 
   header h1 {
     font-family: 'DM Serif Display', serif;
-    font-size: clamp(2.5rem, 6vw, 4.2rem);
+    font-size: clamp(2.2rem, 5vw, 3.8rem);
     font-weight: 400;
-    line-height: 1.1;
-    margin-bottom: 1.5rem;
+    line-height: 1.15;
+    margin-bottom: 1rem;
+    position: relative;
+    color: var(--paper);
   }
 
-  header h1 em { color: #d4e3cf; font-style: italic; }
+  header h1 em { font-style: italic; color: #c8d8b8; }
 
-  .profile-img-container {
-    width: 130px;
-    height: 130px;
+  .header-subtitle {
+    font-size: 15px;
+    color: rgba(248,245,240,0.7);
+    max-width: 520px;
     margin: 0 auto 2rem;
-    border-radius: 50%;
-    border: 4px solid rgba(255,255,255,0.1);
-    overflow: hidden;
-    background: #2a4d38;
-    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    position: relative;
   }
 
-  .profile-img-container img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-  }
+  .header-meta { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; position: relative; }
+  .tag { font-size: 12px; padding: 4px 12px; border: 1px solid rgba(255,255,255,0.15); border-radius: 999px; color: rgba(248,245,240,0.6); }
 
-  /* ---- NAVEGACIÓN ---- */
-  nav {
-    position: sticky;
-    top: 0;
-    z-index: 1000;
-    background: rgba(255, 255, 255, 0.95);
-    backdrop-filter: blur(10px);
-    border-bottom: 1px solid var(--rule);
-  }
+  /* ---- NAV ---- */
+  nav { position: sticky; top: 0; z-index: 100; background: var(--paper-card); border-bottom: 1px solid var(--rule); padding: 0 2rem; }
+  .nav-inner { max-width: 1000px; margin: 0 auto; display: flex; overflow-x: auto; scrollbar-width: none; }
+  nav a { display: block; padding: 14px 16px; font-size: 13px; color: var(--ink-muted); text-decoration: none; white-space: nowrap; border-bottom: 2px solid transparent; }
+  nav a:hover { color: var(--accent); border-bottom-color: var(--accent); }
 
-  .nav-inner {
-    max-width: 1000px;
-    margin: 0 auto;
-    display: flex;
-    justify-content: center;
-    overflow-x: auto;
-  }
-
-  nav a {
-    padding: 1.2rem 1rem;
-    font-size: 13px;
-    font-weight: 500;
-    color: var(--ink-muted);
-    text-decoration: none;
-    white-space: nowrap;
-    transition: 0.3s;
-  }
-
-  nav a:hover { color: var(--accent); }
-
-  /* ---- SECCIONES ---- */
-  main { max-width: 950px; margin: 0 auto; padding: 2rem; }
-
-  .section { padding: 6rem 0 2rem; border-bottom: 1px solid var(--rule); }
-  .section:last-child { border-bottom: none; }
-
-  .section-header { margin-bottom: 3rem; }
-  .section-num { 
-    font-family: 'DM Serif Display', serif; 
-    font-size: 4rem; 
-    color: var(--rule); 
-    line-height: 1;
-    margin-bottom: 0.5rem;
-  }
-  .section-title { font-family: 'DM Serif Display', serif; font-size: 2.2rem; margin-bottom: 1rem; }
+  /* ---- MAIN ---- */
+  main { max-width: 900px; margin: 0 auto; padding: 0 2rem 6rem; }
+  .section { padding: 5rem 0 0; }
+  .section-header { display: grid; grid-template-columns: auto 1fr; gap: 0 1.5rem; align-items: start; margin-bottom: 2rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--rule); }
+  .section-num { font-family: 'DM Serif Display', serif; font-size: 3rem; color: var(--rule); line-height: 1; margin-top: 4px; }
+  .section-label { font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent-mid); margin-bottom: 6px; }
+  .section-title { font-family: 'DM Serif Display', serif; font-size: 1.6rem; font-weight: 400; line-height: 1.25; color: var(--ink); }
 
   /* ---- CARDS ---- */
-  .card {
-    background: var(--paper-card);
-    border: 1px solid var(--rule);
-    border-radius: var(--radius);
-    padding: 2rem;
-    position: relative;
-    transition: transform 0.3s ease;
-  }
-
-  .book-card {
-    display: flex;
-    flex-direction: column;
-    justify-content: b;
-  }
-
-  .book-img {
-    width: 60px;
-    height: 90px;
-    background: var(--paper-warm);
-    position: absolute;
-    top: 1.5rem;
-    right: 1.5rem;
-    border-radius: 4px;
-    box-shadow: 2px 4px 10px rgba(0,0,0,0.1);
-    object-fit: cover;
-  }
-
-  .logo-circle {
-    width: 50px;
-    height: 50px;
-    border-radius: 50%;
-    overflow: hidden;
-    background: white;
-    border: 1px solid var(--rule);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-
-  .logo-circle img { width: 70%; height: auto; }
-
-  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; }
-  .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; }
-
-  /* ---- INFO PERSONAL ---- */
-  .about-container { display: grid; grid-template-columns: 1fr 1.5fr; gap: 3rem; align-items: start; }
-  .about-text h3 { margin-bottom: 1rem; color: var(--accent); }
+  .card { background: var(--paper-card); border: 1px solid var(--rule); border-radius: var(--radius); padding: 1.5rem; margin-bottom: 1rem; position: relative; }
+  .card-title { font-family: 'DM Serif Display', serif; font-size: 1.15rem; font-weight: 400; margin-bottom: 0.5rem; }
   
-  .tag-group { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 1rem; }
-  .chip { background: var(--accent-light); color: var(--accent); padding: 5px 12px; border-radius: 20px; font-size: 13px; font-weight: 500; }
+  /* Portada en libros */
+  .book-cover { position: absolute; top: 1rem; right: 1rem; width: 55px; height: 80px; background: #eee; border-radius: 2px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); object-fit: cover; }
 
-  .contact-link { display: block; margin-bottom: 1rem; color: var(--accent); font-weight: 500; text-decoration: none; font-size: 1.1rem; }
+  /* Logo en certificados */
+  .logo-box { width: 46px; height: 46px; border-radius: 50%; background: white; border: 1px solid var(--rule); overflow: hidden; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .logo-box img { width: 100%; height: 100%; object-fit: contain; }
 
-  @media (max-width: 768px) {
-    .about-container { grid-template-columns: 1fr; }
-    header { padding: 4rem 1rem; }
-  }
+  /* --- OTROS ESTILOS --- */
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; }
+  .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 1rem; }
+  .comp-row { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+  .comp-bar { flex: 1; height: 5px; background: var(--paper-warm); border-radius: 99px; overflow: hidden; border: 1px solid var(--rule); }
+  .comp-fill { height: 100%; background: var(--accent); transition: width 1.2s; }
+  .placeholder { border: 1.5px dashed var(--rule); border-radius: var(--radius); padding: 1.5rem; text-align: center; color: var(--ink-muted); font-size: 14px; background: var(--paper-warm); margin-top: 1rem; }
+  .chip { display: inline-block; padding: 3px 10px; background: var(--paper-warm); border: 1px solid var(--rule); border-radius: 999px; font-size: 12px; margin: 2px; }
+  .badge-card { background: var(--amber-light); border: 1px solid #e8cc9a; border-radius: var(--radius); padding: 1.5rem; display: flex; gap: 1.25rem; align-items: flex-start; }
+  .link-btn { display: inline-flex; align-items: center; gap: 6px; padding: 8px 18px; border: 1px solid var(--ink); border-radius: var(--radius); font-size: 13px; color: var(--ink); text-decoration: none; margin-top: 1rem; transition: 0.2s; }
+  .link-btn:hover { background: var(--ink); color: var(--paper); }
 </style>
 </head>
 <body>
 
 <header>
-  <div class="header-eyebrow">Portfolio Profesional</div>
-  <div class="profile-img-container">
-    <img src="https://via.placeholder.com/150" alt="Ane Ojinaga">
+  <div class="header-eyebrow">Portfolio Digital</div>
+  <div style="width:110px;height:110px;border-radius:50%;border:3px solid rgba(255,255,255,0.2);margin:0 auto 1.25rem;overflow:hidden;background:rgba(255,255,255,0.1)">
+    <img src="https://via.placeholder.com/150" alt="Ane" style="width:100%; height:100%; object-fit:cover;">
   </div>
   <h1>Ane<br><em>Ojinaga Ayerra</em></h1>
-  <p style="opacity: 0.8; max-width: 600px; margin: 0 auto;">ADE + Innovación y Emprendimiento · Universidad de Navarra</p>
+  <p class="header-subtitle">Evidencias digitales de aprendizaje · Grado ADE con Innovación y Emprendimiento</p>
+  <div class="header-meta">
+    <span class="tag">Curso 2025-2026</span>
+    <span class="tag">Asignatura: Competencias emprendedoras</span>
+  </div>
 </header>
 
 <nav>
   <div class="nav-inner">
-    <a href="#sec-about">01 Sobre mí</a>
-    <a href="#sec-video">02 Habilidades</a>
-    <a href="#sec-diag">03 Diagnóstico</a>
-    <a href="#sec-books">04 Libros</a>
-    <a href="#sec-li">05 LinkedIn</a>
-    <a href="#sec-cert">06 Cursos</a>
-    <a href="#sec-contact">07 Contacto</a>
+    <a href="#sec01">01 Sobre mi</a>
+    <a href="#sec02">02 Video habilidades</a>
+    <a href="#sec03">03 Autodiagnósticos</a>
+    <a href="#sec04">04 Libros</a>
+    <a href="#sec05">05 LinkedIn</a>
+    <a href="#sec06">06 Certificados</a>
+    <a href="#sec07">07 Equipo</a>
+    <a href="#sec08">08 Contacto</a>
   </div>
 </nav>
 
 <main>
 
-  <section class="section" id="sec-about">
-    <div class="section-num">01</div>
-    <h2 class="section-title">Sobre mí</h2>
-    <div class="about-container">
+  <section class="section" id="sec01">
+    <div class="section-header">
+      <div class="section-num">01</div>
       <div>
-        <div class="card" style="padding: 10px;">
-            <img src="https://via.placeholder.com/400x500" alt="Mi vida" style="width: 100%; border-radius: 4px;">
-        </div>
-      </div>
-      <div class="about-text">
-        <h3>Mi trayectoria</h3>
-        <p>Hola, soy Ane. Actualmente curso el Grado en ADE con la especialidad en Innovación y Emprendimiento. Me apasiona buscar soluciones creativas a problemas reales y aprender constantemente sobre el ecosistema empresarial digital.</p>
-        
-        <h3 style="margin-top: 2rem;">Idiomas</h3>
-        <div class="tag-group">
-          <span class="chip">Español (Nativo)</span>
-          <span class="chip">Euskera (C1)</span>
-          <span class="chip">Inglés (Advanced)</span>
-          <span class="chip">Francés (B2)</span>
-        </div>
-
-        <h3 style="margin-top: 2rem;">Formación Académica</h3>
-        <ul style="list-style: none;">
-          <li><strong>Grado en ADE + Innovación</strong><br>Universidad de Navarra · 2022 — Presente</li>
-          <li style="margin-top: 10px;"><strong>Bachillerato de Ciencias Sociales</strong><br>Nombre de tu centro · 2020 — 2022</li>
-        </ul>
+        <div class="section-label">Introducción Personal</div>
+        <h2 class="section-title">Sobre mi</h2>
       </div>
     </div>
-  </section>
-
-  <section class="section" id="sec-video">
-    <div class="section-num">02</div>
-    <h2 class="section-title">Habilidades clave</h2>
-    <div class="card">
-        <p style="margin-bottom: 1.5rem;">Vídeo con mi visión personal y mis fuentes de aprendizaje sobre el emprendimiento moderno.</p>
-        <div style="background: #000; aspect-ratio: 16/9; border-radius: 4px; display: flex; align-items: center; justify-content: center; color: white;">
-            <span>[Espacio para Video de YouTube/Drive]</span>
-        </div>
-    </div>
-  </section>
-
-  <section class="section" id="sec-books">
-    <div class="section-num">04</div>
-    <h2 class="section-title">Análisis Bibliográfico</h2>
-    <div class="grid-3">
-      <div class="card book-card">
-        <img src="https://via.placeholder.com/60x90" alt="Portada" class="book-img">
-        <div class="card-eyebrow">Libro 1</div>
-        <h4 style="margin-top: 1rem;">Título del Libro</h4>
-        <p style="font-size: 13px; margin-top: 1rem; color: var(--ink-soft);">Análisis de los puntos clave y cómo aplicarlo a la estrategia de negocio actual.</p>
-      </div>
-      <div class="card book-card">
-        <img src="https://via.placeholder.com/60x90" alt="Portada" class="book-img">
-        <div class="card-eyebrow">Libro 2</div>
-        <h4 style="margin-top: 1rem;">Título del Libro</h4>
-        <p style="font-size: 13px; margin-top: 1rem; color: var(--ink-soft);">Reflexión crítica sobre el impacto de la innovación en las organizaciones.</p>
-      </div>
-      <div class="card book-card">
-        <img src="https://via.placeholder.com/60x90" alt="Portada" class="book-img">
-        <div class="card-eyebrow">Libro 3</div>
-        <h4 style="margin-top: 1rem;">Título del Libro</h4>
-        <p style="font-size: 13px; margin-top: 1rem; color: var(--ink-soft);">Nuevas perspectivas sobre el liderazgo y la resiliencia del emprendedor.</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" id="sec-cert">
-    <div class="section-num">06</div>
-    <h2 class="section-title">Certificados y Cursos</h2>
     <div class="grid-2">
-      <div class="card" style="display: flex; gap: 1.5rem; align-items: center;">
-        <div class="logo-circle">
-            <img src="https://upload.wikimedia.org/wikipedia/commons/c/c1/Google_%22G%22_logo.svg" alt="Google">
+        <div class="card">
+            <img src="https://via.placeholder.com/400x500" alt="Foto personal" style="width:100%; border-radius: var(--radius);">
         </div>
         <div>
-            <h4 style="font-size: 15px;">Competencias Digitales</h4>
-            <p style="font-size: 12px; color: var(--ink-muted);">Google Activate</p>
+            <p class="card-body">Hola, soy Ane Ojinaga. En esta sección quiero compartir un poco más sobre quién soy fuera del ámbito académico. Soy una persona apasionada por [añadir pasiones: viajar, deporte, etc.]. Mi trayectoria se enfoca en combinar la administración de empresas con un enfoque innovador.</p>
+            <h4 style="margin: 1.5rem 0 0.5rem; font-size: 14px; text-transform: uppercase;">Idiomas</h4>
+            <span class="chip">Español (Nativo)</span>
+            <span class="chip">Euskera (C1)</span>
+            <span class="chip">Inglés (Advanced)</span>
+            
+            <h4 style="margin: 1.5rem 0 0.5rem; font-size: 14px; text-transform: uppercase;">Formación</h4>
+            <p style="font-size: 14px; color: var(--ink-soft);">Grado en ADE con Innovación y Emprendimiento<br><strong>Universidad de Navarra</strong> (2022-2026)</p>
         </div>
+    </div>
+  </section>
+
+  <section class="section" id="sec02">
+    <div class="section-header">
+      <div class="section-num">02</div>
+      <div>
+        <div class="section-label">Producción audiovisual original</div>
+        <h2 class="section-title">Habilidades clave para emprender e innovar</h2>
+        <p class="section-desc">Vídeo con mi visión personal y mis fuentes de aprendizaje.</p>
       </div>
-      <div class="card" style="display: flex; gap: 1.5rem; align-items: center;">
-        <div class="logo-circle">
-            <img src="https://upload.wikimedia.org/wikipedia/commons/a/ad/HP_logo_2012.svg" alt="HP">
-        </div>
-        <div>
-            <h4 style="font-size: 15px;">Emprendimiento Social</h4>
-            <p style="font-size: 12px; color: var(--ink-muted);">HP LIFE</p>
-        </div>
+    </div>
+    <div class="placeholder">
+      <span class="placeholder-icon">▶</span>
+      <strong>Inserta aquí tu vídeo</strong>
+    </div>
+    <div class="card" style="margin-top:1.25rem">
+      <div class="card-eyebrow">Descripción y fuentes</div>
+      <p class="card-body">En este vídeo exploro las habilidades que considero fundamentales...</p>
+      <div style="margin-top:0.75rem">
+        <span class="chip">Creatividad</span><span class="chip">Resiliencia</span>
       </div>
     </div>
   </section>
 
-  <section class="section" id="sec-contact">
-    <div class="section-num">07</div>
-    <h2 class="section-title">Contacto</h2>
-    <div class="card" style="text-align: center; background: var(--accent-light); border: none;">
-      <p style="margin-bottom: 2rem;">¿Te interesa mi perfil o quieres colaborar en algún proyecto? ¡Hablemos!</p>
-      <a href="mailto:tuemail@dominio.com" class="contact-link">📧 ane.ojinaga@universidad.edu</a>
-      <a href="https://linkedin.com/in/tuperfil" target="_blank" class="contact-link">🔗 LinkedIn: /aneojinagaayerra</a>
-      <p style="margin-top: 1rem; font-size: 13px; color: var(--ink-muted);">Pamplona, Navarra · España</p>
+  <section class="section" id="sec03">
+    <div class="section-header">
+      <div class="section-num">03</div>
+      <div>
+        <div class="section-label">Evidencia de autoevaluación</div>
+        <h2 class="section-title">Resultados de autodiagnósticos</h2>
+      </div>
+    </div>
+    <div class="grid-3">
+      <div class="card">
+        <div class="card-title">DigComp 2.2</div>
+        <div class="comp-row"><span style="font-size:12px; width:100px;">Datos</span><div class="comp-bar"><div class="comp-fill" style="width:75%"></div></div></div>
+        <div class="comp-row"><span style="font-size:12px; width:100px;">Contenidos</span><div class="comp-bar"><div class="comp-fill" style="width:80%"></div></div></div>
+      </div>
+      <div class="card">
+        <div class="card-title">EntreComp</div>
+        <div class="comp-row"><span style="font-size:12px; width:100px;">Creatividad</span><div class="comp-bar"><div class="comp-fill" style="width:70%"></div></div></div>
+      </div>
+      <div class="card">
+        <div class="card-title">I. Emocional</div>
+        <div class="comp-row"><span style="font-size:12px; width:100px;">Empatía</span><div class="comp-bar"><div class="comp-fill" style="width:78%"></div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="sec04">
+    <div class="section-header">
+      <div class="section-num">04</div>
+      <div>
+        <div class="section-label">Análisis bibliográfico comparativo</div>
+        <h2 class="section-title">Vídeo resumen de libros sobre emprendimiento</h2>
+      </div>
+    </div>
+    <div class="placeholder"><strong>Inserta aquí tu vídeo comparativo</strong></div>
+    <div class="grid-3" style="margin-top:1.25rem">
+      <div class="card">
+        <img src="https://via.placeholder.com/55x80" alt="Portada" class="book-cover">
+        <div class="card-eyebrow">Libro 1</div>
+        <div class="card-title" style="padding-right: 60px;">Título del Libro</div>
+        <p class="card-body">Autor · Año<br>Puntos clave y utilidad.</p>
+      </div>
+      <div class="card">
+        <img src="https://via.placeholder.com/55x80" alt="Portada" class="book-cover">
+        <div class="card-eyebrow">Libro 2</div>
+        <div class="card-title" style="padding-right: 60px;">Título del Libro</div>
+        <p class="card-body">Autor · Año<br>Puntos clave y utilidad.</p>
+      </div>
+      <div class="card">
+        <img src="https://via.placeholder.com/55x80" alt="Portada" class="book-cover">
+        <div class="card-eyebrow">Libro 3</div>
+        <div class="card-title" style="padding-right: 60px;">Título del Libro</div>
+        <p class="card-body">Autor · Año<br>Puntos clave y utilidad.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="sec05">
+    <div class="section-header">
+      <div class="section-num">05</div>
+      <div>
+        <div class="section-label">Identidad digital profesional</div>
+        <h2 class="section-title">Perfil en LinkedIn</h2>
+      </div>
+    </div>
+    <div class="card" style="background: #f0f4fa; display: flex; gap: 1rem; align-items: center;">
+      <div style="width:44px; height:44px; background:#0a66c2; color:white; border-radius:8px; display:flex; align-items:center; justify-content:center; font-weight:700;">in</div>
+      <div>
+        <div style="font-weight:500;">Ane Ojinaga Ayerra</div>
+        <div style="font-size:12px; color:#0a66c2;">linkedin.com/in/aneojinagaayerra/</div>
+      </div>
+    </div>
+    <div class="card" style="margin-top:1rem">
+        <div class="card-title">Publicación destacada</div>
+        <p class="card-body">Sobre lo aprendido en la asignatura...</p>
+        <a href="#" class="link-btn">Ver publicación ↗</a>
+    </div>
+  </section>
+
+  <section class="section" id="sec06">
+    <div class="section-header">
+      <div class="section-num">06</div>
+      <div>
+        <div class="section-label">Formación complementaria</div>
+        <h2 class="section-title">Certificados y cursos completados</h2>
+      </div>
+    </div>
+    <div class="grid-2">
+      <div class="badge-card" style="flex-direction:column;">
+        <div style="display:flex; gap:1rem; align-items:center;">
+          <div class="logo-box"><img src="https://via.placeholder.com/50" alt="Logo"></div>
+          <div>
+            <div style="font-size:10px; color:#854F0B;">GOOGLE</div>
+            <div style="font-weight:500; font-size:14px;">Competencias digitales</div>
+          </div>
+        </div>
+        <a href="Certificado.pdf" class="link-btn" style="background:white; border-color:#e8cc9a;">Ver PDF ↗</a>
+      </div>
+      <div class="badge-card" style="flex-direction:column;">
+        <div style="display:flex; gap:1rem; align-items:center;">
+          <div class="logo-box"><img src="https://via.placeholder.com/50" alt="Logo"></div>
+          <div>
+            <div style="font-size:10px; color:#854F0B;">HP LIFE</div>
+            <div style="font-weight:500; font-size:14px;">Emprendimiento Social</div>
+          </div>
+        </div>
+        <a href="Emprendimiento Social.pdf" class="link-btn" style="background:white; border-color:#e8cc9a;">Ver PDF ↗</a>
+      </div>
+      <div class="badge-card" style="flex-direction:column;">
+        <div style="display:flex; gap:1rem; align-items:center;">
+          <div class="logo-box"><img src="https://via.placeholder.com/50" alt="Logo"></div>
+          <div>
+            <div style="font-size:10px; color:#854F0B;">HP LIFE</div>
+            <div style="font-weight:500; font-size:14px;">Liderazgo Efectivo</div>
+          </div>
+        </div>
+        <a href="Liderazgo Efectivo.pdf" class="link-btn" style="background:white; border-color:#e8cc9a;">Ver PDF ↗</a>
+      </div>
+      <div class="badge-card" style="flex-direction:column;">
+        <div style="display:flex; gap:1rem; align-items:center;">
+          <div class="logo-box"><img src="https://via.placeholder.com/50" alt="Logo"></div>
+          <div>
+            <div style="font-size:10px; color:#854F0B;">HARVARD</div>
+            <div style="font-weight:500; font-size:14px;">Strategic Thinking</div>
+          </div>
+        </div>
+        <a href="strategic_thinking PBA.pdf" class="link-btn" style="background:white; border-color:#e8cc9a;">Ver PDF ↗</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="sec07">
+    <div class="section-header">
+      <div class="section-num">07</div>
+      <div>
+        <div class="section-label">Trabajo colaborativo</div>
+        <h2 class="section-title">Site del equipo</h2>
+      </div>
+    </div>
+    <div class="card" style="background: var(--accent-light);">
+        <p class="card-body" style="color: var(--accent);">Mi reflexión sobre el trabajo en equipo...</p>
+    </div>
+    <div class="card" style="margin-top:1rem">
+        <div class="card-title">[Nombre del proyecto]</div>
+        <a href="#" class="link-btn" style="background:var(--accent); color:white; border:none;">Visitar site ↗</a>
+    </div>
+  </section>
+
+  <section class="section" id="sec08" style="padding-bottom: 4rem;">
+    <div class="section-header">
+      <div class="section-num">08</div>
+      <div>
+        <div class="section-label">Hablemos</div>
+        <h2 class="section-title">Contacto</h2>
+      </div>
+    </div>
+    <div class="card" style="text-align: center; padding: 3rem;">
+        <p class="card-body">Si quieres contactar conmigo para proyectos o colaboraciones:</p>
+        <div style="margin-top: 2rem;">
+            <a href="mailto:tuemail@dominio.com" class="link-btn">Enviar Email</a>
+            <a href="https://linkedin.com/in/aneojinagaayerra" class="link-btn" style="background:#0a66c2; color:white; border:none;">LinkedIn</a>
+        </div>
     </div>
   </section>
 
 </main>
 
-<footer style="padding: 4rem 2rem; text-align: center; background: #1a1a1a; color: white; font-size: 12px; letter-spacing: 1px;">
-    &copy; 2026 ANE OJINAGA AYERRA · PORTFOLIO DE COMPETENCIAS
+<footer>
+  <p>© 2026 <strong>Ane Ojinaga Ayerra</strong> · Portfolio Digital</p>
 </footer>
 
 </body>
