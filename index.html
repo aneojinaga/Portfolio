@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portfolio — Ane Ojinaga Ayerra</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1a1a;
+    --ink-soft: #4a4a4a;
+    --ink-muted: #7a7a7a;
+    --paper: #fcfaf7;
+    --paper-warm: #f2ede4;
+    --paper-card: #ffffff;
+    --accent: #1e3d2b; /* Verde bosque profundo */
+    --accent-light: #e9f0eb;
+    --accent-mid: #4a7c59;
+    --amber: #b07d4a;
+    --rule: #e0d8cf;
+    --radius: 8px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    line-height: 1.7;
+  }
+
+  /* ---- NUEVO HEADER PROFESIONAL ---- */
+  header {
+    background: linear-gradient(135deg, #1e3d2b 0%, #0f1f16 100%);
+    color: var(--paper);
+    padding: 6rem 2rem;
+    text-align: center;
+    position: relative;
+  }
+
+  /* Decoración sutil en lugar de cuadrados */
+  header::after {
+    content: "";
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 100px;
+    background: linear-gradient(to top, var(--paper), transparent);
+  }
+
+  .header-eyebrow {
+    font-size: 12px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: #a8c69f;
+    margin-bottom: 1.5rem;
+    font-weight: 500;
+  }
+
+  header h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(2.5rem, 6vw, 4.2rem);
+    font-weight: 400;
+    line-height: 1.1;
+    margin-bottom: 1.5rem;
+  }
+
+  header h1 em { color: #d4e3cf; font-style: italic; }
+
+  .profile-img-container {
+    width: 130px;
+    height: 130px;
+    margin: 0 auto 2rem;
+    border-radius: 50%;
+    border: 4px solid rgba(255,255,255,0.1);
+    overflow: hidden;
+    background: #2a4d38;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+  }
+
+  .profile-img-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  /* ---- NAVEGACIÓN ---- */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .nav-inner {
+    max-width: 1000px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: center;
+    overflow-x: auto;
+  }
+
+  nav a {
+    padding: 1.2rem 1rem;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--ink-muted);
+    text-decoration: none;
+    white-space: nowrap;
+    transition: 0.3s;
+  }
+
+  nav a:hover { color: var(--accent); }
+
+  /* ---- SECCIONES ---- */
+  main { max-width: 950px; margin: 0 auto; padding: 2rem; }
+
+  .section { padding: 6rem 0 2rem; border-bottom: 1px solid var(--rule); }
+  .section:last-child { border-bottom: none; }
+
+  .section-header { margin-bottom: 3rem; }
+  .section-num { 
+    font-family: 'DM Serif Display', serif; 
+    font-size: 4rem; 
+    color: var(--rule); 
+    line-height: 1;
+    margin-bottom: 0.5rem;
+  }
+  .section-title { font-family: 'DM Serif Display', serif; font-size: 2.2rem; margin-bottom: 1rem; }
+
+  /* ---- CARDS ---- */
+  .card {
+    background: var(--paper-card);
+    border: 1px solid var(--rule);
+    border-radius: var(--radius);
+    padding: 2rem;
+    position: relative;
+    transition: transform 0.3s ease;
+  }
+
+  .book-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: b;
+  }
+
+  .book-img {
+    width: 60px;
+    height: 90px;
+    background: var(--paper-warm);
+    position: absolute;
+    top: 1.5rem;
+    right: 1.5rem;
+    border-radius: 4px;
+    box-shadow: 2px 4px 10px rgba(0,0,0,0.1);
+    object-fit: cover;
+  }
+
+  .logo-circle {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    overflow: hidden;
+    background: white;
+    border: 1px solid var(--rule);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .logo-circle img { width: 70%; height: auto; }
+
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; }
+  .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; }
+
+  /* ---- INFO PERSONAL ---- */
+  .about-container { display: grid; grid-template-columns: 1fr 1.5fr; gap: 3rem; align-items: start; }
+  .about-text h3 { margin-bottom: 1rem; color: var(--accent); }
+  
+  .tag-group { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 1rem; }
+  .chip { background: var(--accent-light); color: var(--accent); padding: 5px 12px; border-radius: 20px; font-size: 13px; font-weight: 500; }
+
+  .contact-link { display: block; margin-bottom: 1rem; color: var(--accent); font-weight: 500; text-decoration: none; font-size: 1.1rem; }
+
+  @media (max-width: 768px) {
+    .about-container { grid-template-columns: 1fr; }
+    header { padding: 4rem 1rem; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-eyebrow">Portfolio Profesional</div>
+  <div class="profile-img-container">
+    <img src="https://via.placeholder.com/150" alt="Ane Ojinaga">
+  </div>
+  <h1>Ane<br><em>Ojinaga Ayerra</em></h1>
+  <p style="opacity: 0.8; max-width: 600px; margin: 0 auto;">ADE + Innovación y Emprendimiento · Universidad de Navarra</p>
+</header>
+
+<nav>
+  <div class="nav-inner">
+    <a href="#sec-about">01 Sobre mí</a>
+    <a href="#sec-video">02 Habilidades</a>
+    <a href="#sec-diag">03 Diagnóstico</a>
+    <a href="#sec-books">04 Libros</a>
+    <a href="#sec-li">05 LinkedIn</a>
+    <a href="#sec-cert">06 Cursos</a>
+    <a href="#sec-contact">07 Contacto</a>
+  </div>
+</nav>
+
+<main>
+
+  <section class="section" id="sec-about">
+    <div class="section-num">01</div>
+    <h2 class="section-title">Sobre mí</h2>
+    <div class="about-container">
+      <div>
+        <div class="card" style="padding: 10px;">
+            <img src="https://via.placeholder.com/400x500" alt="Mi vida" style="width: 100%; border-radius: 4px;">
+        </div>
+      </div>
+      <div class="about-text">
+        <h3>Mi trayectoria</h3>
+        <p>Hola, soy Ane. Actualmente curso el Grado en ADE con la especialidad en Innovación y Emprendimiento. Me apasiona buscar soluciones creativas a problemas reales y aprender constantemente sobre el ecosistema empresarial digital.</p>
+        
+        <h3 style="margin-top: 2rem;">Idiomas</h3>
+        <div class="tag-group">
+          <span class="chip">Español (Nativo)</span>
+          <span class="chip">Euskera (C1)</span>
+          <span class="chip">Inglés (Advanced)</span>
+          <span class="chip">Francés (B2)</span>
+        </div>
+
+        <h3 style="margin-top: 2rem;">Formación Académica</h3>
+        <ul style="list-style: none;">
+          <li><strong>Grado en ADE + Innovación</strong><br>Universidad de Navarra · 2022 — Presente</li>
+          <li style="margin-top: 10px;"><strong>Bachillerato de Ciencias Sociales</strong><br>Nombre de tu centro · 2020 — 2022</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="sec-video">
+    <div class="section-num">02</div>
+    <h2 class="section-title">Habilidades clave</h2>
+    <div class="card">
+        <p style="margin-bottom: 1.5rem;">Vídeo con mi visión personal y mis fuentes de aprendizaje sobre el emprendimiento moderno.</p>
+        <div style="background: #000; aspect-ratio: 16/9; border-radius: 4px; display: flex; align-items: center; justify-content: center; color: white;">
+            <span>[Espacio para Video de YouTube/Drive]</span>
+        </div>
+    </div>
+  </section>
+
+  <section class="section" id="sec-books">
+    <div class="section-num">04</div>
+    <h2 class="section-title">Análisis Bibliográfico</h2>
+    <div class="grid-3">
+      <div class="card book-card">
+        <img src="https://via.placeholder.com/60x90" alt="Portada" class="book-img">
+        <div class="card-eyebrow">Libro 1</div>
+        <h4 style="margin-top: 1rem;">Título del Libro</h4>
+        <p style="font-size: 13px; margin-top: 1rem; color: var(--ink-soft);">Análisis de los puntos clave y cómo aplicarlo a la estrategia de negocio actual.</p>
+      </div>
+      <div class="card book-card">
+        <img src="https://via.placeholder.com/60x90" alt="Portada" class="book-img">
+        <div class="card-eyebrow">Libro 2</div>
+        <h4 style="margin-top: 1rem;">Título del Libro</h4>
+        <p style="font-size: 13px; margin-top: 1rem; color: var(--ink-soft);">Reflexión crítica sobre el impacto de la innovación en las organizaciones.</p>
+      </div>
+      <div class="card book-card">
+        <img src="https://via.placeholder.com/60x90" alt="Portada" class="book-img">
+        <div class="card-eyebrow">Libro 3</div>
+        <h4 style="margin-top: 1rem;">Título del Libro</h4>
+        <p style="font-size: 13px; margin-top: 1rem; color: var(--ink-soft);">Nuevas perspectivas sobre el liderazgo y la resiliencia del emprendedor.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="sec-cert">
+    <div class="section-num">06</div>
+    <h2 class="section-title">Certificados y Cursos</h2>
+    <div class="grid-2">
+      <div class="card" style="display: flex; gap: 1.5rem; align-items: center;">
+        <div class="logo-circle">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/c/c1/Google_%22G%22_logo.svg" alt="Google">
+        </div>
+        <div>
+            <h4 style="font-size: 15px;">Competencias Digitales</h4>
+            <p style="font-size: 12px; color: var(--ink-muted);">Google Activate</p>
+        </div>
+      </div>
+      <div class="card" style="display: flex; gap: 1.5rem; align-items: center;">
+        <div class="logo-circle">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/a/ad/HP_logo_2012.svg" alt="HP">
+        </div>
+        <div>
+            <h4 style="font-size: 15px;">Emprendimiento Social</h4>
+            <p style="font-size: 12px; color: var(--ink-muted);">HP LIFE</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="sec-contact">
+    <div class="section-num">07</div>
+    <h2 class="section-title">Contacto</h2>
+    <div class="card" style="text-align: center; background: var(--accent-light); border: none;">
+      <p style="margin-bottom: 2rem;">¿Te interesa mi perfil o quieres colaborar en algún proyecto? ¡Hablemos!</p>
+      <a href="mailto:tuemail@dominio.com" class="contact-link">📧 ane.ojinaga@universidad.edu</a>
+      <a href="https://linkedin.com/in/tuperfil" target="_blank" class="contact-link">🔗 LinkedIn: /aneojinagaayerra</a>
+      <p style="margin-top: 1rem; font-size: 13px; color: var(--ink-muted);">Pamplona, Navarra · España</p>
+    </div>
+  </section>
+
+</main>
+
+<footer style="padding: 4rem 2rem; text-align: center; background: #1a1a1a; color: white; font-size: 12px; letter-spacing: 1px;">
+    &copy; 2026 ANE OJINAGA AYERRA · PORTFOLIO DE COMPETENCIAS
+</footer>
+
+</body>
+</html>
